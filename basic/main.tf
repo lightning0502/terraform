@@ -90,5 +90,8 @@ resource "aws_instance" "aws_instance" {
 }
 
 
-# Elastic IP 적용?
-
+# Elastic IP 적용!
+resource "aws_eip" "eip" {
+    instance = aws_instance.aws_instance.id
+    domain = "vpc"
+}

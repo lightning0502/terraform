@@ -16,3 +16,13 @@ output "output_AMI" {
     description = "AMI 조회하기"
     value = data.aws_ami.default_AMI.id
 }
+
+output "output_EIP" {
+    description = "public IP"
+    value = aws_eip.eip.public_ip
+}
+
+output "output_EC2_instance_id" {
+    description = "EC2 instance ID"
+    value = aws_instance.aws_instance.id
+}

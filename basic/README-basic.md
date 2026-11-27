@@ -10,11 +10,11 @@
     - *.tfvars : 환경 변수 -> 외부 세팅값 사용 가능
 
     /basic
-        L provider.tf : terraform init + 버전 관리
-        L terraform.tfvars
-        L vatiables.tf : 변수
-        L main.tf
-        L outputs.tf : 각종 정보를 출력하는 곳 and 통상적으로 인프라 구성 후 결과물 출력하는 곳
+        L provider.tf       : terraform init + 버전 관리
+        L terraform.tfvars  : ?
+        L vatiables.tf      : 변수 선언
+        L main.tf           : EC2 구성에 대한 모든 설정 (중요한 소스코드)
+        L outputs.tf        : 각종 정보를 출력하는 곳 and 통상적으로 인프라 구성 후 결과물 출력하는 곳
         L .gitignore
 
 
@@ -30,7 +30,7 @@
     3. 실행 계획 확인 (planning, simulation)
         - terraform plan
 
-    4. 테라폼 적용 (실제 생성)
+    4. 테라폼 생성 & 적용 (AWS 인스턴스에서 public IP 가져오고, user-name은 ec2-user로 SSH 접속 체크를 해봐야함)
         - terraform apply
 
     5. 테라폼 삭제

@@ -13,7 +13,7 @@ variable "instance_type" {
 
 # pem 등 key name
 variable "key_name" {
-    default = "ai-cp2-12-key"
+    default = "sun"
 }
 
 variable "port_ssh_22" {
