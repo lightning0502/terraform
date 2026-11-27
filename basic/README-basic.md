@@ -1,0 +1,53 @@
+
+# synopsis
+    - basic의 기본 구성
+    - EC2 구성
+    - 문법
+
+
+# Structure
+    - *.tf : terraform file
+    - *.tfvars : 환경 변수 -> 외부 세팅값 사용 가능
+
+    /basic
+        L provider.tf : terraform init + 버전 관리
+        L terraform.tfvars
+        L vatiables.tf : 변수
+        L main.tf
+        L outputs.tf : 각종 정보를 출력하는 곳 and 통상적으로 인프라 구성 후 결과물 출력하는 곳
+        L .gitignore
+
+
+# 인프로 구성 핵심 절차 (명령어)
+    - cd basic
+
+    1. 테라폼 초기화
+        - terraform init
+
+    2. 문법 검사
+        - terraform validate
+
+    3. 실행 계획 확인 (planning, simulation)
+        - terraform plan
+
+    4. 테라폼 적용 (실제 생성)
+        - terraform apply
+
+    5. 테라폼 삭제
+        - terraform destroy
+
+
+# target infra system
+[ Internet ]
+    ↑
+    ↑
+[ Elastic IP ]     : 리소스 할당 생성
+    ↑
+    ↑
+[ AWS EC2 ]        : AmazonLinux2를 사용하려고 함(EC2-user)
+    ↑
+    ↑
+[ Security Group ] : 인바운드(SSH(port 22)), 아웃바운드(전체) 
+    ↑
+    ↑
+[ VPC(default) ]   : 프로젝트의 기반 + 클라우드내 사설임
