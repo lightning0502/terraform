@@ -1,8 +1,7 @@
 
 # synopsis
-    - basic의 기본 구성
-    - EC2 구성
-    - 문법
+    - 깡통 EC2 구성
+    - 문법!
 
 
 # Structure
