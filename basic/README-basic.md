@@ -8,13 +8,39 @@
     - *.tf : terraform file
     - *.tfvars : 환경 변수 -> 외부 세팅값 사용 가능
 
-    /basic
-        L provider.tf       : terraform init + 버전 관리
-        L terraform.tfvars  : ?
-        L variables.tf      : 변수 선언
-        L main.tf           : EC2 구성에 대한 모든 설정 (중요한 소스코드)
-        L outputs.tf        : 각종 정보를 출력하는 곳 and 통상적으로 인프라 구성 후 결과물 출력하는 곳
-        L .gitignore
+    현 깡통 프로젝트 구조
+    basic/
+        ├── .gitignore
+        ├── provider.tf             # terraform init + 버전 관리
+        ├── terraform.tfvars        # 실제 변수에 값을 주입하는 .env 역할
+        ├── variables.tf            # 변수 선언 (껍데기)
+        ├── main.tf                 # EC2 구성에 대한 모든 설정 (중요한 소스코드)
+        └── outputs.tf              # 각종 정보를 출력하는 곳 and 통상적으로 인프라 구성 후 결과물 출력하는 곳
+
+
+    실무 레벨 프로젝트 구조
+    terraform-infra/
+        ├── .gitignore
+        ├── modules/                # 재사용할 인프라 부품 (함수 개념)
+        │   ├── vpc/
+        │   │   ├── main.tf
+        │   │   ├── variables.tf
+        │   │   └── outputs.tf
+        │   └── ec2/
+        │       ├── main.tf
+        │       ├── variables.tf
+        │       └── outputs.tf
+        └── envs/                   # 실제 배포되는 환경별 폴더 (각각 별도 tfstate 보유)
+            ├── dev/
+            │   ├── backend.tf      # S3 백엔드 설정
+            │   ├── provider.tf
+            │   ├── main.tf         # ../../modules/vpc, ec2 호출
+            │   └── terraform.tfvars
+            └── prod/
+                ├── backend.tf
+                ├── provider.tf
+                ├── main.tf
+                └── terraform.tfvars
 
 
 # 인프로 구성 핵심 절차 (명령어)
