@@ -11,7 +11,7 @@
     /basic
         L provider.tf       : terraform init + 버전 관리
         L terraform.tfvars  : ?
-        L vatiables.tf      : 변수 선언
+        L variables.tf      : 변수 선언
         L main.tf           : EC2 구성에 대한 모든 설정 (중요한 소스코드)
         L outputs.tf        : 각종 정보를 출력하는 곳 and 통상적으로 인프라 구성 후 결과물 출력하는 곳
         L .gitignore
