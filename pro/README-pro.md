@@ -9,9 +9,13 @@
 
     [ 절대경로 ]
         terraform -chdir="C:\Users\Dell5371\Desktop\docker_space\terraform\pro\infra" init
-        
+
     [ CMD or git bash or mac install ]
         terraform -chdir=./pro/intra init
+
+
+# Variable
+    - d
 
 
 # Structure
@@ -21,9 +25,12 @@
         ├── infra/
         │   ├── version.tf          # 버전 관리
         │   ├── variables.tf
+        │   ├── terraform.tfvars    # 실제 변수에 값을 주입하는 .env 역할
+        │   ├── dev.tfvars          # 실제 변수에 값을 주입하는 .env 역할
         │   └── provider.tf         # AWS 공급자에 대한 정보
         │
-        ├── terraform.tfvars        # 실제 변수에 값을 주입하는 .env 역할
+        ├── 
+        ├── 
         ├── v
 
 

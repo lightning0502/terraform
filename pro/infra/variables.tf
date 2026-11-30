@@ -1,4 +1,13 @@
 # terraform 사용 시 사용할 변수 정의
+# 예제
+variable "type-map" {
+    default = {
+        A = "값"
+        B = 123
+    }
+
+    # default = ["aa", 123]
+}
 
 # 인프라가 구성될 기본 리전
 variable "region" {
