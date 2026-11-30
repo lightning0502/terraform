@@ -17,6 +17,8 @@
         │   └── provider.tf         # AWS 공급자에 대한 정보
         │
         └── count/                  # 파일 째 반복문 예시
+            ├── main.tf             # count를 사용한 케이스가 맨 아래에 존재
+            ... 생략
 
 
 # 인프라 구성 절차 실행 (현재 위치 + 인프라 구성 파일의 경로에 따라 옵션을 사용할 수 있음 + 초기화)
@@ -54,5 +56,57 @@
 
 
 # 문법 명령어 사용법
-    - for_each : 
+    - for, for_each : ./infra/some_code.tf
+    - count, Dynamic, depends_on : ./pro/basic-pro/main.tf
+
+
+# depends_on
+    - 명시적인 참조 선언 -> 리소스 생성 시 지정한 리소스를 참조하거나 생성돼야 한다.
+
+
+# lifecycle
+    - prevent_destroy : 삭제하지 않겠다!
+        - Elastic IP, RDS (RDB?), S3 bucket (저장소), Route53, etc...
+        # 예) resource "aws_eip" "eip" {
+        #     lifecycle {
+        #         prevent_destroy = true
+        #     }
+        #     instance = aws_instance.aws_instance.id
+        #     domain = "vpc"
+        # }
+        
+    - create_before_destroy : 생성 후 삭제한다! (리소스 교체 + 무중단 등)
+        # 예) resource "aws_eip" "eip" {
+        #     lifecycle {
+        #         create_before_destroy = true
+        #     }
+        #     instance = aws_instance.aws_instance.id
+        #     domain = "vpc"
+        # }
+
     
+# workspace (테라폼 환경의 상태?)
+    - 물리적으로는 동일하나, state만 구분함.
+    - 목록 조회 : terraform workspace list
+    - 공간 생성 : terraform workspace new [공간_이름]
+        - root 폴더 아래에 terraform.tfstate.d가 생성됨, 이후 내용물은 terraform apply 실행 시 완성됨
+    - 공간 선택 : terraform workspace select [공간_이름]
+    - 예)   locals {
+                instance_type = {
+                    default = "t2.nano"
+                    dev = "t3.micro"
+                    stg = "t3.small"
+                    prd = "t3.medium"
+                }
+            }
+            resource "aws_instance" "web_instance" {
+                ami = data.aws_ami.default_AMI.id
+                instance_type = local.instance_type[ terraform.workspace ]
+                tags = {
+                Name = "web-${ terraform.workspace }"
+                }
+            }
+
+
+# state (terraform apply 이후에 사용해야함)
+    - terraform state list

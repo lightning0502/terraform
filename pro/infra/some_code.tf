@@ -36,22 +36,22 @@ resource "terraform_data" "for_each_server" {
 
 
 # count문
-resource "aws_instance" "i" {
-    tags = {
-        Name = "Instance-ai-cp2-12"
-    }
+# resource "aws_instance" "aws_instance" {
+#     tags = {
+#         Name = "Instance-ai-cp2-12"
+#     }
 
-    ami = data.aws_ami.default_AMI.id
-    instance_type = var.instance_type
-    key_name = var.key_name
-    subnet_id = data.aws_subnets.default_subnet.ids[0]
-    vpc_security_group_ids = [ aws_security_group.police.id ]
+#     ami = data.aws_ami.default_AMI.id
+#     instance_type = var.instance_type
+#     key_name = var.key_name
+#     subnet_id = data.aws_subnets.default_subnet.ids[0]
+#     vpc_security_group_ids = [ aws_security_group.police.id ]
 
-    # 스펙이 같은 경우를 count=n개 구성할 때 쓰는 것
-    count = 3
+#     # 스펙이 같은 경우를 count=n개 구성할 때 쓰는 것
+#     count = 3
 
-    # instance name 설정 방법
-    # tags = {
-    #     Name = "some_name_instance_${count.index + 1}"
-    # }
-}
+#     # instance name 설정 방법
+#     # tags = {
+#     #     Name = "some_name_instance_${count.index + 1}"
+#     # }
+# }

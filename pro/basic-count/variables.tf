@@ -16,10 +16,14 @@ variable "key_name" {
     default = "sun"
 }
 
-variable "port_ssh_22" {
+variable "port_ssh" {
     default = 22 # SSH
 }
 
-variable "port_http_80" {
+variable "port_http" {
     default = 80 # HTTP
+}
+
+variable "port_https" {
+    default = 443 # HTTPS
 }
