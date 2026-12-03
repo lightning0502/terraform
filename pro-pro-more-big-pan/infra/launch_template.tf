@@ -14,7 +14,7 @@ resource "aws_launch_template" "template_web" {
     # 서버 구성 후 초기 작업 -> CICD가 없으므로 임의의 shell script 구성
     user_data = base64encode( templatefile("${path.module}/userdata-web.sh.tftpl",
         # terraform infra가 구성될 때 internal_alb_dns가 생성됨
-        { internal_alb_dns = internal_aws_load_balancer.dns_name } # map type
+        { internal_alb_dns = aws_lb.internal_aws_load_balancer.dns_name } # map type
     ))
 
     tag_specifications {
