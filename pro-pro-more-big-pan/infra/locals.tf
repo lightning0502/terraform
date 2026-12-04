@@ -1,5 +1,5 @@
 locals {
-  readonly_name = "ai-cp2-12-SUN"
+  readonly_name = "ai-cp2-12-sun"
 
   # IP, PORT
   all_cidr_ipv4 = "0.0.0.0/0"
@@ -8,6 +8,9 @@ locals {
   port_https_443 = 443 # HTTPS
   port_8000 = 8000 # WEB -> WAS
   port_3306 = 3306 # WAS -> DB
+
+  cpu_check_web_per = 50
+  cpu_check_was_per = 60
 
   subnet_public = {
     a = "10.0.1.0/24"

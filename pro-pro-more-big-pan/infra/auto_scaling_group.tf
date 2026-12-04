@@ -117,9 +117,35 @@ resource "aws_autoscaling_group" "asg_was" {
 }
 
 # ASG 적용 조건 선언 (CPU check 등...)
-# resource "aws_autoscaling_policy" "asg_cpu_web" {
+resource "aws_autoscaling_policy" "web_cpu" {
+  name = "${local.readonly_name}-web-cpu"
 
-# }
-# resource "aws_autoscaling_policy" "asg_cpu_was" {
+  # 정책 생성 후 특정 AGS에 연결
+  autoscaling_group_name = aws_autoscaling_group.asg_web.name
+  policy_type = "TargetTrackingScaling"
 
-# }
+  target_tracking_configuration {
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+
+    # EC2 2대 -> 각각 사용량이 60%, 45% -> 평균 -> 50% 초과 -> 경보, 로그 검토, 증가시킴
+    # EC2 4대 -> 각각 사용량이 20% -> 평균 20% -> 50% 이하 -> 경보, 로그 검토, 감소시킴(보수적)
+    target_value = local.cpu_check_web_per # percentage
+  }
+}
+resource "aws_autoscaling_policy" "was_cpu" {
+  name = "${local.readonly_name}-was-cpu"
+
+  # 정책 생성 후 특정 AGS에 연결
+  autoscaling_group_name = aws_autoscaling_group.asg_was.name
+  policy_type = "TargetTrackingScaling"
+
+  target_tracking_configuration {
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+
+    target_value = local.cpu_check_was_per # percentage
+  }
+}

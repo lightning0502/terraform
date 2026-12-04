@@ -14,7 +14,7 @@ resource "aws_db_instance" "db_instance" {
     # 인스턴스 구분 값
     identifier = "${local.readonly_name}-db-instance"
     engine = "mysql" # oracle, aurora, etc...
-    instance_class = "db.t2.nano" # spec
+    instance_class = "db.t3.micro" # spec
     allocated_storage = 20 # 저장공간 GB
     
     # 최대 자동 증가값 지정
@@ -36,7 +36,7 @@ resource "aws_db_instance" "db_instance" {
     publicly_accessible = false # WAS -> DB 구조이므로 private DB임
 
     # subnet group
-    db_subnet_group_name = aws_db_subnet_group.db_subnet.mysql.name
+    db_subnet_group_name = aws_db_subnet_group.db_subnet.name
 
     # security group
     vpc_security_group_ids = [ aws_security_group.security_group_rds.id ]
@@ -46,7 +46,7 @@ resource "aws_db_instance" "db_instance" {
     backup_window = "03:00-04:00" # UTC 기준, 한국은 +9 필요
 
     # RDS patch timing
-    maintenance_window = "sun:03:00-sun:04:00"
+    maintenance_window = "sun:04:00-sun:05:00" # 백업 시간과 안 겹치게 설정해야함..
 
     # 삭제 방지 설정
     deletion_protection = false

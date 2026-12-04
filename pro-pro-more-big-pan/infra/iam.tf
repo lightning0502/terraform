@@ -9,7 +9,7 @@ data "aws_iam_policy_document" "policy_document" {
         # 각종 서비스 조회
         principals {
             type = "Service"
-            identifiers = ["ec2.amazon.com"] # 서비스_이름.amazon.com 가능!
+            identifiers = ["ec2.amazonaws.com"] # 서비스_이름.amazonaws.com 가능!
         }
     }
 }
@@ -26,8 +26,8 @@ resource "aws_iam_role_policy_attachment" "policy_attachment" {
     role = aws_iam_role.iam_role.name
 
     # SSM을 사용하기위해 AWS가 정의한 관리형 IAM 정책의 Amazon resource name
-    # arn : aws : [서비스_이름] : [Region] : aws : [policy (IAM 권한 정책)] / [정책_이름 (AmazonSSmManagedInstanceCore)]
-    policy_arn = "arn:aws:iam::aws:policy/AmazonSSmManagedInstanceCore"
+    # arn : aws : [서비스_이름] : [Region] : aws : [policy (IAM 권한 정책)] / [정책_이름 (AmazonSSMManagedInstanceCore)]
+    policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
 # 프로필 구성 (체크 할 수도 있음)

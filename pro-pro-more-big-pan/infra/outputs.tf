@@ -6,30 +6,24 @@ output "common_tags" {
     value = local.common_tags
 }
 
+output "azs" {
+  value       = local.availability_zones
+  description = "멀티 az 사용값들"
+}
+# 인프라 구성후 출력값
+output "public_alb_url" {
+  value       = "http://${aws_lb.public_load_balancer.dns_name}"
+  description = "브라우저상 접속 주소"
+}
 
-# VPC 정보 출력
-# output "output_vpc_id" {
-#     description = "서울 리전의 기본 VPC의 ID"
-#     value = aws_vpc.sun_vpc.id
-# }
+output "public_ALB_DNS" {
+    value = aws_lb.public_load_balancer.dns_name
+}
 
-# # 서브넷 정보 출력
-# output "output_subnet" {
-#     description = "서울 리전의 기본 VPC에 속한 서브넷 ID List"
-#     value = aws_subnet.subnet_public.id
-# }
+output "RDS_endpoint" {
+    value = aws_db_instance.db_instance.endpoint
+}
 
-# output "output_AMI" {
-#     description = "AMI 조회하기"
-#     value = data.aws_ami.default_AMI.id
-# }
-
-# output "output_EIP" {
-#     description = "public IP"
-#     value = aws_eip.eip.public_ip
-# }
-
-# output "output_EC2_instance_id" {
-#     description = "EC2 instance ID"
-#     value = aws_instance.instance.id
-# }
+output "RDS_secret_arn" {
+    value = try( aws_db_instance.db_instance.master_user_secret[0].secret_arn, null )
+}
