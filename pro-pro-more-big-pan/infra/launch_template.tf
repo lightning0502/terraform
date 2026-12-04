@@ -48,10 +48,10 @@ resource "aws_launch_template" "template_was" {
     # 서버 구성 후 초기 작업 + RDS 서비스를 통해서 동적으로 생성된 정보 전달
     user_data = base64encode(
         templatefile("${path.module}/userdata-was.sh.tftpl", {
-            db_host = "",
-            db_post = "",
-            db_name = "",
-            db_user = ""
+            db_host = aws_db_instance.db_instance.address,
+            db_port = aws_db_instance.db_instance.port,
+            db_name = aws_db_instance.db_instance.db_name,
+            db_user = aws_db_instance.db_instance.username
         }
     ))
 
