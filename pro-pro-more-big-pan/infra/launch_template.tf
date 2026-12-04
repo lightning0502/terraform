@@ -37,7 +37,7 @@ resource "aws_launch_template" "template_was" {
     # _prefix를 쓰면 hash값 붙더라고
     name_prefix = "${local.readonly_name}-template-was-"
     image_id = data.aws_ami.amazon_linux.id
-    instance_type = local.ec2.t2.small
+    instance_type = local.ec2.t3.micro
     vpc_security_group_ids = [ aws_security_group.security_group_was.id ]
 
     # EC2 instance에 접속하는 방식 지정 (SSM) -> iam.tf (정책/권한 별 custom 구성 가능)
