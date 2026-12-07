@@ -23,7 +23,7 @@ locals {
   cluster_name = "${local.readonly_name}-${local.environment.STG}" # 데이터 플레인의 클러스터 이름
   availability_zone_char_array = ["a", "c"]
   
-  # public subnet의 AZ와 CIDR block 정의
+  # AZ + CIDR block 정의
   array_public_subnet = {
     for index, key in local.availability_zone_char_array : key => {
         AZ = local.availability_zones[index]
@@ -46,19 +46,19 @@ locals {
   }
 
   common_tags = {
-    Project     = "${local.readonly_name}-EKS"
+    Project     = "${local.readonly_name}-EKS-auto"
     Environment = "${local.environment.STG}"
     ManagedBy    = "Terraform"
   }
 
   default_seoul_region = "ap-northeast-2" # 1번은 도쿄, 2번은 서울, 3 : 오사카
 
-  availability_zones = {
-    a = "${local.default_seoul_region}a" 
-    # b = "${local.default_seoul_region}b" # t2 지원 안 함
-    c = "${local.default_seoul_region}c"
-    # d = "${local.default_seoul_region}d"
-  }
+  availability_zones = [
+    "${local.default_seoul_region}a",
+    # "${local.default_seoul_region}b", # t2 지원 안 함
+    "${local.default_seoul_region}c",
+    # "${local.default_seoul_region}d",
+  ]
 
 ### EC2 instance 유형 #########################################################################
   ec2 = {
