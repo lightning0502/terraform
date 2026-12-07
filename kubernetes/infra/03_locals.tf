@@ -45,8 +45,10 @@ locals {
     }
   }
 
+  aws_dot_com = ".amazonaws.com"
+
   common_tags = {
-    Project     = "${local.readonly_name}-EKS-auto"
+    Project     = "${local.readonly_name}-auto"
     Environment = "${local.environment.STG}"
     ManagedBy    = "Terraform"
   }
@@ -59,6 +61,23 @@ locals {
     "${local.default_seoul_region}c",
     # "${local.default_seoul_region}d",
   ]
+
+
+  # EKS cluster 관련
+  eks_policy = {
+      cluster = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+      compute = "arn:aws:iam::aws:policy/AmazonEKSComputePolicy"
+      block_storage = "arn:aws:iam::aws:policy/AmazonEKSBlockStoragePolicyV2"
+      load_balancing = "arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy"
+      networking = "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy"
+  }
+
+  # worker node (EC2) 관련 + ECR pull 추가 정책
+  eks_auto_policy = {
+      worker = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodeMinimalPolicy"
+      ecr = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
+  }
+
 
 ### EC2 instance 유형 #########################################################################
   ec2 = {
