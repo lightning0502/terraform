@@ -62,7 +62,6 @@ data "aws_iam_policy_document" "eks_auto_cluster_policy" {
 resource "aws_iam_role" "eks_auto_cluster_role" {
     name = "${local.cluster_name}-auto-cluster-role" # 고유한 값 필요
     assume_role_policy = data.aws_iam_policy_document.eks_auto_cluster_policy.json
-
 }
 
 resource "aws_iam_role_policy_attachment" "eks_auto_cluster_attachment" {

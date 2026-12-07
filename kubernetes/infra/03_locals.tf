@@ -21,6 +21,10 @@ locals {
 
   # for the Kubenetes
   cluster_name = "${local.readonly_name}-${local.environment.STG}" # 데이터 플레인의 클러스터 이름
+
+  # 특정 IP로 지정해서 개발자 전용으로 가능함
+  cluster_endpoint_public_access_cidr = [local.all_cidr_ipv4]
+
   availability_zone_char_array = ["a", "c"]
   
   # AZ + CIDR block 정의
