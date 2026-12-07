@@ -40,7 +40,7 @@ resource "aws_iam_role_policy_attachment" "eks_cluster_attachment" {
 # Auto mode에서 컴퓨팅, 네트워킹, Load balancer, storage 처리 등을 관리하는 권한
 # Elastic kubernetes Service Auto mote 생성
 # 자동으로 생성되는 EC2가 관여 -> ECR pull 할 때 문제 없도록 권한 설정해야함.
-data "aws_iam_policy_document" "eks_auto_cluster" {
+data "aws_iam_policy_document" "eks_auto_cluster_policy" {
     statement {
         effect = "Allow" # or Denied
 
@@ -61,7 +61,7 @@ data "aws_iam_policy_document" "eks_auto_cluster" {
 
 resource "aws_iam_role" "eks_auto_cluster_role" {
     name = "${local.cluster_name}-auto-cluster-role" # 고유한 값 필요
-    assume_role_policy = data.aws_iam_policy_document.eks_auto_cluster.json
+    assume_role_policy = data.aws_iam_policy_document.eks_auto_cluster_policy.json
 
 }
 
