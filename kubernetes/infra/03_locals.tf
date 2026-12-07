@@ -67,6 +67,14 @@ locals {
   ]
 
 
+
+  # ECR image repository 관련
+  ecr_repository = {
+    WEB = aws_ecr_repository.ecr_web.name
+    WAS = aws_ecr_repository.ecr_was.name
+  }
+
+
   # EKS cluster 관련
   eks_policy = {
       cluster = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"

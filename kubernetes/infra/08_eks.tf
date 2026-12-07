@@ -20,6 +20,9 @@ resource "aws_eks_cluster" "main_cluster" {
     compute_config {
         enabled = true # auto mode에서 EC2 node를 자동 관리함
 
+        # Auto Mode 노드에 부여할 IAM Role ARN
+        node_role_arn = aws_iam_role.eks_auto_cluster_role.arn
+
         # node pooling
         node_pools = [
             "general-purpose",  # WEB, WAS 등의 application단 pod를 실행하는 용도의 node
@@ -73,12 +76,13 @@ resource "aws_eks_cluster" "main_cluster" {
         aws_iam_role_policy_attachment.eks_cluster_attachment, # 권한 -> role 완성
         aws_iam_role_policy_attachment.eks_auto_cluster_attachment,  # 권한 -> role 완성
         aws_route_table_association.private_app_association, # 배포된 pod에 네트워크 구성 완료
-        aws_cloudwatch_log_group.eks_log_group.eks # control plane log를 기록할 세팅 완료
+        aws_cloudwatch_log_group.eks_log_group # control plane log를 기록할 세팅 완료
     ]
 }
 
 
 # metrics server addon 구성 (CPU 사용량 체크 -> pod 증감 시 판단 지료 설정)
+# TODO: 모니터링 기능 추가 (프로메테우스 / 그라파나)
 resource "aws_eks_addon" "metrics_server" {
     cluster_name = aws_eks_cluster.main_cluster.name
     addon_name = "metrics-server"
@@ -87,4 +91,7 @@ resource "aws_eks_addon" "metrics_server" {
     tags = {
         Name = "${local.cluster_name}-metrics-server"
     }
-} 
+}
+
+
+# TODO: 관리자 추가 / 삭제 관리

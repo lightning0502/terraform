@@ -53,8 +53,8 @@ data "aws_iam_policy_document" "eks_auto_cluster_policy" {
         # 각종 서비스 조회
         principals {
             type = "Service"
-            # identifiers = ["ec2.amazonaws.com"] # 서비스_이름.amazonaws.com 가능!
-            identifiers = ["eks${local.aws_dot_com}"]
+            identifiers = ["ec2${local.aws_dot_com}"] # 서비스_이름.amazonaws.com 가능!
+            # identifiers = ["eks${local.aws_dot_com}"]
         }
     }
 }
