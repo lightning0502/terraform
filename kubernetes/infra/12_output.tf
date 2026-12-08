@@ -1,6 +1,6 @@
 # EKS 정보
 output "aws_region" {
-  value = local.default_seoul_region 
+  value = local.default_region 
 }
 output "cluster_name" {
   value = aws_eks_cluster.main_cluster.name
@@ -9,7 +9,7 @@ output "cluster_endpoint" {
   value = aws_eks_cluster.main_cluster.endpoint
 }
 output "kubeconfig_command" {
-  value = "aws eks update-kubeconfig --region ${local.default_seoul_region } --name ${aws_eks_cluster.main_cluster.name}"
+  value = "aws eks update-kubeconfig --region ${local.default_region } --name ${aws_eks_cluster.main_cluster.name}"
 }
 
 # ECR 정보
