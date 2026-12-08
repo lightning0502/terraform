@@ -2,7 +2,8 @@
 
 # 인프라가 구성될 기본 리전
 variable "region" {
-    default = "ap-northeast-2" # 서울
+    # default = "ap-northeast-2" # 서울
+    default = "ap-southeast-1" # 싱가포르
 }
 
 # EC2 instance 유형

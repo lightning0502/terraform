@@ -57,13 +57,14 @@ locals {
     ManagedBy    = "Terraform"
   }
 
-  default_seoul_region = "ap-northeast-2" # 1번은 도쿄, 2번은 서울, 3 : 오사카
+  # default_region = "ap-northeast-2" # 1번은 도쿄, 2번은 서울, 3 : 오사카
+  default_region = "ap-southeast-1" # 싱가포르
 
   availability_zones = [
-    "${local.default_seoul_region}a",
-    # "${local.default_seoul_region}b", # t2 지원 안 함
-    "${local.default_seoul_region}c",
-    # "${local.default_seoul_region}d",
+    "${local.default_region}a",
+    # "${local.default_region}b", # t2 지원 안 함
+    "${local.default_region}c",
+    # "${local.default_region}d",
   ]
 
 
